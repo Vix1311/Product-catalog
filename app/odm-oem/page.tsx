@@ -8,6 +8,7 @@ import {
   ProcessTimeline,
   ProductCategoriesSection,
 } from "@/components/oem-odm/components";
+import StickyHeader from "@/components/StickyHeader";
 
 export const metadata: Metadata = {
   title: "Dịch vụ gia công thực phẩm OEM / ODM trọn gói | Khánh An Foods",
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
 export default function OemOdmPage() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
+      <StickyHeader />
       <HeroSection />
       <CapabilitiesStats />
       <OemOdmComparison />

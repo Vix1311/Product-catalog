@@ -17,12 +17,13 @@ import {
   IconShieldLock,
   IconExternalLink,
 } from "@tabler/icons-react";
+import { logoutApi } from "@/app/services/auth.service";
 
 interface StickyHeaderProps {
   searchQuery?: string;
   setSearchQuery?: (val: string) => void;
-  isLoggedIn: boolean;
-  onLogout: () => void;
+  isLoggedIn?: boolean;
+  onLogout?: () => void;
   cartCount?: number;
 }
 
@@ -67,8 +68,8 @@ const adminNavLinks = [
 function StickyHeaderContent({
   searchQuery: externalSearchQuery,
   setSearchQuery: externalSetSearchQuery,
-  isLoggedIn,
-  onLogout,
+  isLoggedIn: externalIsLoggedIn,
+  onLogout: externalOnLogout,
   cartCount = 0,
 }: StickyHeaderProps) {
   const router = useRouter();
@@ -78,13 +79,32 @@ function StickyHeaderContent({
   // 🎯 Nhận diện xem trang hiện tại có thuộc khu vực Admin hay không
   const isAdminRoute = pathname?.startsWith("/admin");
 
-  // State quản lý
+  // State quản lý đăng nhập nội bộ (dùng khi trang cha không truyền props isLoggedIn)
+  const [internalIsLoggedIn, setInternalIsLoggedIn] = useState(false);
+  const isLoggedIn = externalIsLoggedIn ?? internalIsLoggedIn;
+
+  // State quản lý tìm kiếm & menu
   const [searchValue, setSearchValue] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMobileCategoryOpen, setIsMobileCategoryOpen] = useState(false);
 
   const searchInputRef = useRef<HTMLInputElement>(null);
+
+  // Tự kiểm tra trạng thái đăng nhập từ localStorage nếu component cha không truyền vào
+  useEffect(() => {
+    if (externalIsLoggedIn !== undefined) return;
+
+    const checkAuth = () => {
+      const token = localStorage.getItem("accessToken");
+      const loggedInState = localStorage.getItem("isLoggedIn");
+      setInternalIsLoggedIn(!!(token && loggedInState === "true"));
+    };
+
+    checkAuth();
+    window.addEventListener("storage", checkAuth);
+    return () => window.removeEventListener("storage", checkAuth);
+  }, [externalIsLoggedIn]);
 
   // Lấy từ khóa từ URL khi mới load trang
   useEffect(() => {
@@ -145,8 +165,19 @@ function StickyHeaderContent({
   };
 
   const handleLogoutAction = async () => {
-    if (onLogout) {
-      await onLogout();
+    if (externalOnLogout) {
+      await externalOnLogout();
+    } else {
+      try {
+        await logoutApi();
+      } catch (error) {
+        console.error("Lỗi logout API:", error);
+      } finally {
+        localStorage.removeItem("accessToken");
+        localStorage.removeItem("isLoggedIn");
+        setInternalIsLoggedIn(false);
+        window.dispatchEvent(new Event("storage"));
+      }
     }
     setIsMobileMenuOpen(false);
     router.push("/");
