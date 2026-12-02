@@ -161,7 +161,7 @@ const CATEGORIES: CategoryNode[] = [
     badge: "B2B",
     imageUrl:
       "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=400",
-    link: "/catalog?group=oem-odm",
+    link: "/odm-oem",
     posX: 12,
     posY: 77,
     bend: 45,

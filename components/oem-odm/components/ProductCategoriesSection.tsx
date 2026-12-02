@@ -210,43 +210,63 @@ export function ProductCategoriesSection() {
                 />
 
                 {/* Khung ảnh + Nhãn thứ tự */}
-                <div
-                  className={`relative flex aspect-[16/9] w-full items-center justify-center bg-gradient-to-br p-4 text-center sm:aspect-[16/10] ${
-                    hasPriority
-                      ? "from-amber-50 to-amber-100/70"
-                      : "from-slate-50 to-slate-100/80"
-                  }`}
-                >
-                  {badgeLabel && (
-                    <span
-                      className={`absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-xs ${
-                        isCore
-                          ? "bg-amber-500 text-slate-950"
-                          : "border border-slate-200 bg-white text-slate-600"
+                {(() => {
+                  const hasImage = Boolean(item.imageUrl?.trim());
+
+                  return (
+                    <div
+                      className={`relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden bg-gradient-to-br text-center sm:aspect-[16/10] ${
+                        hasPriority
+                          ? "from-amber-50 to-amber-100/70"
+                          : "from-slate-50 to-slate-100/80"
                       }`}
                     >
-                      {isCore && <Sparkles className="h-3 w-3" />}
-                      <span>{badgeLabel}</span>
-                    </span>
-                  )}
+                      {hasImage ? (
+                        <>
+                          <img
+                            src={item.imageUrl}
+                            alt={item.title}
+                            loading="lazy"
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                          {/* Lớp phủ nhẹ phía trên giúp badge & số thứ tự luôn rõ chữ */}
+                          <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-slate-950/55 via-slate-950/20 to-transparent" />
+                        </>
+                      ) : (
+                        <span className="p-4 text-xs font-medium text-amber-800/70">
+                          Ảnh sản phẩm: {item.title}
+                        </span>
+                      )}
 
-                  <span
-                    className={`absolute right-3.5 top-2.5 select-none text-2xl font-black tracking-tight ${
-                      isCore
-                        ? "text-amber-600/35"
-                        : isFocus
-                          ? "text-slate-900/15"
-                          : "text-slate-400/30"
-                    }`}
-                  >
-                    {rankLabel}
-                  </span>
+                      {badgeLabel && (
+                        <span
+                          className={`absolute left-3.5 top-3.5 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-xs ${
+                            isCore
+                              ? "bg-amber-500 text-slate-950"
+                              : "border border-slate-200/80 bg-white/95 text-slate-700 backdrop-blur-xs"
+                          }`}
+                        >
+                          {isCore && <Sparkles className="h-3 w-3" />}
+                          <span>{badgeLabel}</span>
+                        </span>
+                      )}
 
-                  {/* Replace placeholder with <img src={item.imageUrl} ... /> or next/image */}
-                  <span className="text-xs font-medium text-amber-800/70">
-                    Ảnh sản phẩm: {item.title}
-                  </span>
-                </div>
+                      <span
+                        className={`absolute right-3.5 top-2.5 z-10 select-none text-2xl font-black tracking-tight ${
+                          hasImage
+                            ? "text-white/90 drop-shadow-sm"
+                            : isCore
+                              ? "text-amber-600/35"
+                              : isFocus
+                                ? "text-slate-900/15"
+                                : "text-slate-400/30"
+                        }`}
+                      >
+                        {rankLabel}
+                      </span>
+                    </div>
+                  );
+                })()}
 
                 {/* Nội dung thẻ */}
                 <div className="flex flex-1 flex-col p-4 sm:p-6">

@@ -588,6 +588,17 @@ function AdminCatalogContent() {
     }
   };
 
+  useEffect(() => {
+    if (!isFormModalOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !isSubmitting && !isUploadingImage) {
+        setIsFormModalOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isFormModalOpen, isSubmitting, isUploadingImage]);
+
   if (isCheckingAuth) {
     return <NotFoundPage />;
   }
@@ -1266,7 +1277,18 @@ function AdminCatalogContent() {
 
           {/* MODAL SỬA SẢN PHẨM & UPLOAD ẢNH QUA PATCH */}
           {isFormModalOpen && editingProduct && (
-            <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+            <div
+              onMouseDown={(e) => {
+                if (
+                  e.target === e.currentTarget &&
+                  !isSubmitting &&
+                  !isUploadingImage
+                ) {
+                  setIsFormModalOpen(false);
+                }
+              }}
+              className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+            >
               <div className="bg-white rounded-3xl max-w-3xl w-full p-6 md:p-8 shadow-2xl border border-amber-100 my-8 max-h-[90vh] overflow-y-auto">
                 <div className="flex items-center justify-between pb-4 border-b border-gray-100">
                   <h2 className="text-lg font-extrabold text-[#4A2E16] uppercase">

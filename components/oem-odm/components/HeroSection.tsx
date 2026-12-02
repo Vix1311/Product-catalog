@@ -73,12 +73,11 @@ export function HeroSection() {
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl border border-amber-500/20 bg-slate-900/90 p-2.5 shadow-2xl sm:p-3">
               <div className="flex aspect-[16/10] w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-gradient-to-br from-slate-800 to-slate-900 p-4 text-center sm:aspect-[4/3] sm:p-6">
-                <span className="text-xs font-semibold uppercase tracking-widest text-amber-400">
-                  Khánh An Foods Factory
-                </span>
-                <p className="mt-2 text-xs text-slate-400 sm:text-sm">
-                  Chèn ảnh thực tế dây chuyền sản xuất / đóng gói từ Cloudinary
-                </p>
+                <img
+                  src="https://res.cloudinary.com/lnlh7orn/image/upload/f_auto/q_auto/image_2026-12-02_103351987.png"
+                  alt="Khánh An Foods Factory"
+                  className="mt-2.5 h-auto w-full rounded-lg object-cover sm:mt-3"
+                />
               </div>
 
               <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-3 sm:gap-3">

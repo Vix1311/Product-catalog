@@ -162,6 +162,19 @@ export default function ProductDetailModal({
 }: ModalProps) {
   const pathname = usePathname();
   const [copied, setCopied] = useState(false);
+  
+  useEffect(() => {
+    if (!product) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onClose();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [product, onClose]);
 
   if (!product) return null;
 
@@ -252,7 +265,11 @@ export default function ProductDetailModal({
 
   return (
     <div
-      onClick={onClose}
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) {
+          onClose();
+        }
+      }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
       {/* Giữ cứng chiều cao h-[88vh] để Modal không bị giật nhảy khi dữ liệu chi tiết tải xong */}

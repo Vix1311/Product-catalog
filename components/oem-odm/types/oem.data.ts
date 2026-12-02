@@ -95,7 +95,7 @@ export const OEM_CATEGORIES: OemCategory[] = [
       "Chả cá sợi / miếng",
       "Tôm hùm viên",
     ],
-    imageUrl: "",
+    imageUrl: "https://res.cloudinary.com/lnlh7orn/image/upload/v1795664856/product_catalog/yokd0wjuxvpq3wpbcruq.png",
   },
   {
     id: "thit-che-bien",
@@ -103,7 +103,7 @@ export const OEM_CATEGORIES: OemCategory[] = [
     subtitle:
       "Gia công sơ chế, tẩm ướp, cắt lát định lượng thịt bò, heo, gà đạt chuẩn chuỗi lạnh.",
     sampleProducts: ["Ba chỉ bò cuộn", "Ba rọi heo cuộn", "Nạc nọng giòn"],
-    imageUrl: "",
+    imageUrl: "https://res.cloudinary.com/lnlh7orn/image/upload/v1795660635/product_catalog/sorobwtqrqidovf5vnqg.jpg",
   },
   {
     id: "rtc-rte",
@@ -115,7 +115,7 @@ export const OEM_CATEGORIES: OemCategory[] = [
       "Thịt tẩm ướp sẵn",
       "Cá kho / rim ăn liền",
     ],
-    imageUrl: "",
+    imageUrl: "https://cdn.hstatic.net/products/200000926141/c__l_c_200g_7aa5c963251442488c684dfc1b903ad6_1024x1024.jpeg",
   },
   {
     id: "sot-gia-vi",
@@ -127,7 +127,7 @@ export const OEM_CATEGORIES: OemCategory[] = [
       "Sốt ướp nướng BBQ",
       "Sốt chấm hải sản",
     ],
-    imageUrl: "",
+    imageUrl: "https://res.cloudinary.com/lnlh7orn/image/upload/v1796183813/image_2026-12-02_105647756.png",
   },
   {
     id: "cha-bong",
@@ -139,7 +139,7 @@ export const OEM_CATEGORIES: OemCategory[] = [
       "Chà bông gà cay",
       "Chà bông gà truyền thống",
     ],
-    imageUrl: "",
+    imageUrl: "https://res.cloudinary.com/lnlh7orn/image/upload/v1796184158/image_2026-12-02_110233874.png",
   },
 ];
 
