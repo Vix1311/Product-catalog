@@ -26,10 +26,9 @@ export default function OemOdmPage() {
   return (
     <main className="min-h-screen bg-white text-slate-900">
       <StickyHeader />
-      <HeroSection />
+      <HeroSection /> <ProductCategoriesSection />
       <CapabilitiesStats />
       <OemOdmComparison />
-      <ProductCategoriesSection />
       <ProcessTimeline />
       <OemFaqAccordion />
       <OemInquiryForm />

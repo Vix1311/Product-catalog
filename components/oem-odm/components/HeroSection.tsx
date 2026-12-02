@@ -1,5 +1,24 @@
+"use client";
 import { ArrowRight, Download, ShieldCheck } from "lucide-react";
+const zaloPhone = "0399829074";
 
+const handleZaloClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  e.preventDefault();
+
+  // 1. Gọi thẳng giao thức ứng dụng Zalo trên thiết bị
+  window.location.href = `zalo://conversation?phone=${zaloPhone}`;
+
+  // 2. Dự phòng: Nếu sau 1.5s trình duyệt vẫn giữ focus (không có App) thì mở Web
+  setTimeout(() => {
+    if (document.hasFocus()) {
+      window.open(
+        `https://zalo.me/${zaloPhone}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
+    }
+  }, 1500);
+};
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-slate-950 text-white">
@@ -30,8 +49,9 @@ export function HeroSection() {
 
             <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
               <a
-                href="#oem-inquiry-form"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 sm:w-auto sm:px-6 sm:py-3.5 sm:text-base"
+                href={`zalo://conversation?phone=${zaloPhone}`}
+                onClick={handleZaloClick}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/25 transition hover:bg-amber-400 sm:w-auto sm:px-6 sm:py-3.5 sm:text-base cursor-pointer"
               >
                 Nhận tư vấn & báo giá
                 <ArrowRight className="h-4 w-4 sm:h-5 sm:w-5" />

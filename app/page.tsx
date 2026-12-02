@@ -49,7 +49,13 @@ function HomeContent() {
         <StickyHeader isLoggedIn={isLoggedIn} onLogout={handleLogout} />
         {/* 1. Hero Banner TRÀN MÀN HÌNH */}
         <HeroBanner />
-
+        {/* 3. SƠ ĐỒ HỆ CUNG ỨNG NGÀNH HÀNG (Đảo Nội Dung Nền Trắng) */}
+        <MindmapSection />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
+          {/* 4. VỀ CHÚNG TÔI, NĂNG LỰC & HỒ SƠ PHÁP LÝ */}
+          <AboutSection />
+        </div>
+        <PartnerSection />{" "}
         {/* VÙNG NỘI DUNG TRUNG TÂM: Phân tách rõ ràng từng Section */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
           {/* KHỐI CTA TRA CỨU CATALOG (Dạng Đảo Nội Dung Nổi Bật) */}
@@ -84,13 +90,6 @@ function HomeContent() {
             </div>
           </div>
         </div>
-        {/* 3. SƠ ĐỒ HỆ CUNG ỨNG NGÀNH HÀNG (Đảo Nội Dung Nền Trắng) */}
-        <MindmapSection />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
-          {/* 4. VỀ CHÚNG TÔI, NĂNG LỰC & HỒ SƠ PHÁP LÝ */}
-          <AboutSection />
-        </div>
-        <PartnerSection />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
           {/* 5. GÓC ẨM THỰC & CẨM NANG B2B (Blog Showcase) */}
           <BlogSection />

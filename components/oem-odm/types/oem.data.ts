@@ -25,7 +25,8 @@ export const CERTIFICATIONS: CertificationItem[] = [
     code: "HALAL",
     label: "HALAL",
     name: "Đáp ứng tiêu chuẩn xuất khẩu",
-    logoUrl: "https://alibabavietnam.com.vn/upload/news/the-halal-certification-process-4380.jpg",
+    logoUrl:
+      "https://alibabavietnam.com.vn/upload/news/the-halal-certification-process-4380.jpg",
   },
 ];
 export const OEM_STATS: StatItem[] = [
@@ -74,38 +75,71 @@ export const COMPARISON_ROWS: ComparisonRow[] = [
   },
 ];
 
-export const OEM_CATEGORIES: OemCategoryItem[] = [
+export interface OemCategory {
+  id: string;
+  title: string;
+  subtitle: string;
+  sampleProducts: string[];
+  imageUrl?: string;
+}
+
+export const OEM_CATEGORIES: OemCategory[] = [
   {
     id: "surimi",
-    title: "Chế biến từ Surimi & Hải sản",
-    subtitle: "Thanh cua, chả cá viên, đậu hũ cá, viên thả lẩu các loại",
-    packagingOptions: [
-      "Túi hút chân không 500g/1kg",
-      "Khay định hình MAP",
-      "Thùng Bulk B2B 5kg",
+    title: "Surimi & Chả Cá",
+    subtitle:
+      "Thanh cua, viên thả lẩu, chả cá chế biến theo công nghệ Nhật Bản, giữ độ dai giòn ổn định.",
+    sampleProducts: [
+      "Thanh cua Surimi",
+      "Viên thả lẩu phô mai",
+      "Chả cá sợi / miếng",
+      "Tôm hùm viên",
     ],
-    moq: "Từ 300 kg / SKU",
-    imageUrl: "/images/oem/surimi-placeholder.jpg",
+    imageUrl: "",
   },
   {
-    id: "frozen-food",
-    title: "Thực phẩm đông lạnh tiện lợi",
-    subtitle: "Xúc xích, dimsum, thịt tẩm ướp, đồ chiên sẵn cho chuỗi F&B",
-    packagingOptions: ["Túi PA/PE in ống đồng", "Hộp giấy cán màng chống thấm"],
-    moq: "Từ 500 kg / SKU",
-    imageUrl: "/images/oem/frozen-placeholder.jpg",
+    id: "thit-che-bien",
+    title: "Thịt Chế Biến & Cắt Lát",
+    subtitle:
+      "Gia công sơ chế, tẩm ướp, cắt lát định lượng thịt bò, heo, gà đạt chuẩn chuỗi lạnh.",
+    sampleProducts: ["Ba chỉ bò cuộn", "Ba rọi heo cuộn", "Nạc nọng giòn"],
+    imageUrl: "",
   },
   {
-    id: "sauces-snacks",
-    title: "Sốt gia vị & Đồ ăn vặt",
-    subtitle: "Nước lẩu cô đặc, sốt chấm độc quyền, snack tẩm vị đóng gói",
-    packagingOptions: [
-      "Gói stick/sachet",
-      "Chai PET / Hũ thủy tinh",
-      "Túi zipper đáy đứng",
+    id: "rtc-rte",
+    title: "Thực Phẩm RTC / RTE",
+    subtitle:
+      "Set nấu sẵn (Ready-to-Cook) và món ăn liền (Ready-to-Eat) chuẩn vị bếp, chế biến nhanh 5–15 phút.",
+    sampleProducts: [
+      "Set lẩu nấu sẵn",
+      "Thịt tẩm ướp sẵn",
+      "Cá kho / rim ăn liền",
     ],
-    moq: "Từ 2.000 đơn vị / SKU",
-    imageUrl: "/images/oem/sauce-placeholder.jpg",
+    imageUrl: "",
+  },
+  {
+    id: "sot-gia-vi",
+    title: "Sốt & Gia Vị Chuyên Dụng",
+    subtitle:
+      "Cốt lẩu, sốt ướp nướng BBQ, sốt chấm đồng nhất hương vị cho chuỗi nhà hàng và bán lẻ.",
+    sampleProducts: [
+      "Cốt lẩu Thái / Tứ Xuyên",
+      "Sốt ướp nướng BBQ",
+      "Sốt chấm hải sản",
+    ],
+    imageUrl: "",
+  },
+  {
+    id: "cha-bong",
+    title: "Chà Bông Gà / Heo",
+    subtitle:
+      "Sợi tơi xốp, đậm đà vừa vị cho xưởng bánh, tiệm bánh mì, cơ sở cơm cháy và thương hiệu bán lẻ.",
+    sampleProducts: [
+      "Chà bông heo sợi bông",
+      "Chà bông gà cay",
+      "Chà bông gà truyền thống",
+    ],
+    imageUrl: "",
   },
 ];
 
