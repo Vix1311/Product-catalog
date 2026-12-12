@@ -55,6 +55,36 @@ const BANNERS: BannerSlide[] = [
       "https://res.cloudinary.com/lnlh7orn/image/upload/f_auto/q_auto/Gemini_Generated_Image_7ik4rq7ik4rq7ik4.png",
     link: "/catalog?group=thit-nhap-khau",
   },
+  {
+    id: 5,
+    title: "Thịt Bò Nhập Khẩu Premium",
+    subtitle:
+      "Tươi ngon trọn vị, vân mỡ đan xen hoàn hảo. Giao tươi siêu tốc trong 2 giờ nội thành.",
+    badge: "HÀNG NHẬP KHẨU",
+    bgImage:
+      "https://res.cloudinary.com/lnlh7orn/image/upload/v1797065701/Gemini_Generated_Image_74s2fy74s2fy74s2.png",
+    link: "/catalog?group=thit-nhap-khau",
+  },
+  {
+    id: 6,
+    title: "Thịt Bò Nhập Khẩu Premium",
+    subtitle:
+      "Tươi ngon trọn vị, vân mỡ đan xen hoàn hảo. Giao tươi siêu tốc trong 2 giờ nội thành.",
+    badge: "HÀNG NHẬP KHẨU",
+    bgImage:
+      "https://res.cloudinary.com/lnlh7orn/image/upload/v1797065656/image_2026-12-12_155411437.png",
+    link: "/catalog?group=thit-nhap-khau",
+  },
+  {
+    id: 7,
+    title: "Thịt Bò Nhập Khẩu Premium",
+    subtitle:
+      "Tươi ngon trọn vị, vân mỡ đan xen hoàn hảo. Giao tươi siêu tốc trong 2 giờ nội thành.",
+    badge: "HÀNG NHẬP KHẨU",
+    bgImage:
+      "https://res.cloudinary.com/lnlh7orn/image/upload/v1797065771/image_2026-12-12_155609816.png",
+    link: "/catalog?group=thit-nhap-khau",
+  },
 ];
 
 export default function HeroBanner() {
@@ -68,7 +98,7 @@ export default function HeroBanner() {
   }, []);
 
   return (
-    <div className="relative w-full h-[calc(100dvh-80px)] min-h-[500px] overflow-hidden bg-gray-900">
+    <div className="relative w-full h-[50vh] sm:h-[65vh] lg:h-[calc(100dvh-80px)] min-h-[360px] max-h-[850px] overflow-hidden bg-gray-900">
       {BANNERS.map((banner, index) => {
         const isActive = index === currentSlide;
         return (
@@ -76,24 +106,23 @@ export default function HeroBanner() {
             key={banner.id}
             href={banner.link}
             aria-label={banner.title}
-            className={`absolute inset-0 block transition-opacity duration-1000 ease-in-out ${
+            className={`absolute inset-0 w-full h-full block transition-opacity duration-1000 ease-in-out ${
               isActive
                 ? "opacity-100 z-10 pointer-events-auto cursor-pointer"
                 : "opacity-0 z-0 pointer-events-none"
             }`}
           >
-            {/* 1. Ảnh nền */}
             <img
               src={banner.bgImage}
               alt={banner.title}
-              className="w-full h-full object-cover opacity-80"
+              className="w-full h-full min-w-full min-h-full object-cover object-center opacity-90"
             />
           </Link>
         );
       })}
 
       {/* Dấu chấm chuyển slide */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex gap-2">
+      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-30 flex gap-2">
         {BANNERS.map((_, index) => (
           <button
             key={index}
