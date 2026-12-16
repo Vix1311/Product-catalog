@@ -448,7 +448,7 @@ export default function AdminBlogPage() {
 
                 <div>
                   <label className="block font-bold text-gray-800 mb-1">
-                    3. Tiêu đề bài viết (Nếu bỏ trống sẽ tự lấy tên file Word)
+                    3. Tiêu đề bài viết
                   </label>
                   <input
                     type="text"
